@@ -183,7 +183,7 @@
 
   <section id="services">
     <h2>الخدمات</h2>
-    <p class="sub">تلات خدمات صغيرة، كل واحدة بسعر تعريفية 5 دولار أمريكي لأول الطلبات، وكل واحدة ليها حدودها المكتوبة تحت.</p>
+    <p class="sub">تلات خدمات صغيرة، كل واحدة بسعر تعريفي 5 دولار أمريكي لأول الطلبات، وكل واحدة ليها حدودها المكتوبة تحت.</p>
 
     <div class="cards">
 
@@ -268,31 +268,27 @@
 &lt;/LinearLayout&gt;</pre>
         </div>
       </div>
-      <p class="caption">الشاشة على الشمال والكود اللي جانبها، الاتنين من شغلي. في التسليم بتاخد الملف كامل مع صورة معاينة.</p>
+      <p class="caption">الشاشة على اليمين والكود اللي جانبها، الاتنين من شغلي. في التسليم بتاخد الملف كامل مع صورة معاينة.</p>
     </article>
 
     <article class="sample">
       <h3>2. إصلاح خطأ توقف في شاشة</h3>
       <span class="tag">نموذج توضيحي</span>
       <p class="caption" style="margin-top:0">الحالة: التطبيق بيقفل أول ما الشاشة تفتح، لأن الكود بيستخدم عنصر مش موجود في اللّيّاوت، فالعنصر بيرجع فاضي.</p>
-      <div class="split" style="margin-top:12px">
-        <div>
-          <p class="code-label">قبل</p>
+      <div style="margin-top:12px">
+        <p class="code-label">قبل</p>
 <pre>override fun onCreate(b: Bundle?) {
   super.onCreate(b)
   setContentView(R.layout.activity_profile)
-  btnSave.setOnClickListener { save() }
+  btnSave.setOnClickListener { save() }   // btnSave مش في اللّيّاوت ده
 }</pre>
-        </div>
-        <div>
-          <p class="code-label">بعد</p>
+        <p class="code-label" style="margin-top:14px">بعد</p>
 <pre>override fun onCreate(b: Bundle?) {
   super.onCreate(b)
   setContentView(R.layout.activity_profile)
   findViewById&lt;Button&gt;(R.id.btnSave)
     ?.setOnClickListener { save() }
 }</pre>
-        </div>
       </div>
       <p class="caption">التغيير صغير ومحدود، وبشرح في الملخص إيه اللي كان بيحصل وليه.</p>
     </article>
